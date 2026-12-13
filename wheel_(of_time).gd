@@ -1,4 +1,4 @@
-extends Area2D
+extends Node2D
 
 @export var dial_position = 6 
 
@@ -12,3 +12,8 @@ func _process(delta: float) -> void:
 		dial_position = 6
 	elif Input.is_action_just_pressed("right_mouse_click"):
 		dial_position += 1
+		
+	if dial_position < 0:
+		dial_position = 0
+	if dial_position > 12:
+		dial_position = 12
